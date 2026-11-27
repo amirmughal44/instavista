@@ -1,4 +1,10 @@
 {
+  "framework": null,
+  "functions": {
+    "api/*.py": {
+      "excludeFiles": "{.htaccess,dev_server.py,scratch/**,includes/**,*.php,api/*.php,toolsera_live.zip,.env,.env.local,.env.production}"
+    }
+  },
   "cleanUrls": true,
   "headers": [
     {
