@@ -3,338 +3,398 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toolsera - Feedback Management Center (Admin)</title>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <title>Feedback Management Console | InstaVista Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="/admin/admin.css">
+    <link rel="stylesheet" href="/admin/admin.css">
     <style>
-        .admin-auth-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(8px);
+        .fb-shell {
+            min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 20px;
+            flex-direction: column;
+            background: var(--adm-bg);
         }
-        .admin-auth-card {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 36px 32px;
-            max-width: 420px;
-            width: 100%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-            text-align: center;
-        }
-        .admin-auth-icon {
-            width: 56px;
-            height: 56px;
-            background: #EFF6FF;
-            color: var(--brand-purple);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-        }
-        .admin-nav-bar {
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--border-subtle);
-            padding: 16px 0;
-        }
-        .admin-nav-inner {
+        .fb-topbar {
+            background: var(--adm-surface);
+            border-bottom: 1px solid var(--adm-border);
+            padding: 12px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        .admin-brand {
+        .fb-brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            min-width: 0;
         }
-        .admin-badge {
-            background: #EFF6FF;
-            color: #1D4ED8;
-            font-size: 11px;
+        .fb-brand img {
+            height: 24px;
+            width: auto;
+            display: block;
+        }
+        .fb-brand-title {
+            font-size: 15px;
             font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
-            border: 1px solid #BFDBFE;
-        }
-        .rating-stars {
-            color: #F59E0B;
-            font-size: 13px;
-            letter-spacing: 1px;
-        }
-        .cat-tag {
-            background: #F1F5F9;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
+            letter-spacing: -0.02em;
+            color: var(--adm-text);
             white-space: nowrap;
         }
-        .msg-cell {
-            max-width: 320px;
+        .fb-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .fb-main {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            flex: 1;
+        }
+        .fb-rating-stars {
+            color: #B45309;
             font-size: 13px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .fb-msg-cell {
+            min-width: 220px;
+            max-width: 420px;
+            white-space: normal;
             line-height: 1.5;
-            color: #334155;
-            word-break: break-word;
         }
-        .subject-bold {
-            font-weight: 700;
-            color: #0F172A;
-            margin-bottom: 4px;
+        .fb-subject {
+            font-weight: 600;
+            color: var(--adm-text);
+            margin-bottom: 3px;
         }
-        .user-meta-sub {
+        .fb-meta-sub {
             font-size: 11.5px;
-            color: #64748B;
-            margin-top: 2px;
+            color: var(--adm-muted);
+            font-family: var(--adm-mono);
         }
-        .empty-admin-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #64748B;
+        .fb-auth-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--adm-surface-alt);
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--adm-border);
+        }
+        .fb-auth-tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--adm-muted);
+            cursor: pointer;
+        }
+        .fb-auth-tab.active {
+            background: var(--adm-surface);
+            color: var(--adm-text);
+            border: 1px solid var(--adm-border);
+        }
+        .fb-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 950;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #111113;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #27272A;
+            display: none;
+        }
+        .fb-toast.error {
+            background: #B91C1C;
+            border-color: #991B1B;
+        }
+        @media (max-width: 640px) {
+            .fb-topbar {
+                padding: 10px 14px;
+            }
+            .fb-main {
+                padding: 16px 14px;
+            }
+            .fb-brand-title {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 <body>
-
-    <!-- Auth Protection Modal -->
-    <div id="authModal" class="admin-auth-overlay" style="display: none;">
-        <div class="admin-auth-card">
-            <div class="admin-auth-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    <div id="fbAuthOverlay" class="adm-auth-screen" style="display:none;">
+        <div class="adm-auth-card">
+            <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+                <img src="/assets/images/logo.svg" alt="InstaVista" width="121" height="26" style="height:26px;width:auto;">
             </div>
-            <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Admin Feedback Portal</h3>
-            <p style="font-size: 13.5px; color: #64748B; margin-bottom: 24px;">Please authenticate with your Toolsera Admin Token to review visitor submissions.</p>
-            <form id="authForm">
-                <div style="margin-bottom: 16px;">
-                    <input type="password" id="adminTokenInput" class="feedback-input" placeholder="Enter Admin Access Token" required autocomplete="current-password" style="text-align: center;">
+            <h1>Feedback Console Sign-In</h1>
+            <p>Sign in with your InstaVista Admin account or master token to triage user feedback.</p>
+            <div class="fb-auth-tabs" role="tablist">
+                <button type="button" class="fb-auth-tab active" data-mode="token">Admin Token</button>
+                <button type="button" class="fb-auth-tab" data-mode="password">Username &amp; Password</button>
+            </div>
+            <form id="fbAuthForm">
+                <div id="fbTokenWrap" class="adm-field">
+                    <label for="fbTokenInput">Master Admin Token</label>
+                    <input type="password" id="fbTokenInput" class="adm-input" placeholder="Enter admin access token" autocomplete="current-password">
                 </div>
-                <button type="submit" class="btn-download-primary" style="width: 100%;">
-                    <span>Unlock Dashboard</span>
-                </button>
+                <div id="fbUserWrap" style="display:none;">
+                    <div class="adm-field">
+                        <label for="fbUserInput">Username</label>
+                        <input type="text" id="fbUserInput" class="adm-input" placeholder="admin" autocomplete="username">
+                    </div>
+                    <div class="adm-field">
+                        <label for="fbPassInput">Password</label>
+                        <input type="password" id="fbPassInput" class="adm-input" placeholder="Password" autocomplete="current-password">
+                    </div>
+                </div>
+                <div id="fbAuthError" class="adm-alert adm-alert-danger" style="display:none;margin-bottom:12px;"></div>
+                <button type="submit" id="fbAuthSubmit" class="adm-btn adm-btn-primary" style="width:100%;justify-content:center;">Sign In to Feedback Console</button>
             </form>
-            <p id="authErrorMsg" style="color: #DC2626; font-size: 12.5px; margin-top: 12px; display: none;"></p>
+            <div style="margin-top:14px;text-align:center;">
+                <a href="/admin" style="font-size:12.5px;color:var(--adm-muted);">Return to CMS &amp; SEO Admin Studio</a>
+            </div>
         </div>
     </div>
 
-    <!-- Top Admin Bar -->
-    <header class="admin-nav-bar">
-        <div class="container admin-nav-inner">
-            <div class="admin-brand">
-                <a href="../index.html" class="brand-link">
-                    <img src="../assets/images/logo.png" alt="Toolsera" style="height: 32px;">
+    <div id="fbAppShell" class="fb-shell">
+        <header class="fb-topbar">
+            <div class="fb-brand">
+                <a href="/index.html" aria-label="InstaVista Home" style="display:inline-flex;align-items:center;">
+                    <img src="/assets/images/logo.svg" alt="InstaVista" width="121" height="26">
                 </a>
-                <span class="admin-badge">Feedback Center</span>
+                <span class="pill pill-slate">Admin</span>
+                <span class="fb-brand-title">Feedback Console</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <a href="../index.html" class="admin-action-btn" target="_blank">View Live Website ↗</a>
-                <button type="button" id="logoutBtn" class="admin-action-btn">Log Out</button>
+            <div class="fb-topbar-actions">
+                <button type="button" id="fbRefreshBtn" class="adm-btn adm-btn-sm">Refresh</button>
+                <a href="/admin" class="adm-btn adm-btn-sm">Admin Dashboard</a>
+                <a href="/index.html" class="adm-btn adm-btn-sm">Live Site ↗</a>
+                <button type="button" id="fbSignOutBtn" class="adm-btn adm-btn-sm" style="display:none;">Sign Out</button>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <main class="admin-page-wrap">
-        <div class="container">
-            <!-- Header Row -->
-            <div class="admin-header-row">
-                <div>
-                    <h1 class="admin-title">Visitor Feedback &amp; Issue Reports</h1>
-                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">Review submissions directly from visitors to continuously improve Toolsera.</p>
+        <main class="fb-main">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Submissions</div>
+                    <div class="kpi-val" id="statTotal">0</div>
                 </div>
-                <div>
-                    <button type="button" id="refreshBtn" class="admin-action-btn" style="padding: 8px 16px; background: #FFFFFF; font-weight: 700;">
-                        🔄 Refresh Data
-                    </button>
+                <div class="kpi-card">
+                    <div class="kpi-label">New / Unread</div>
+                    <div class="kpi-val" id="statNew">0</div>
                 </div>
-            </div>
-
-            <!-- Stats KPI Grid -->
-            <div class="admin-stats-grid">
-                <div class="admin-stat-card">
-                    <div class="admin-stat-label">Total Submissions</div>
-                    <div id="statTotal" class="admin-stat-val">0</div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Reviewed</div>
+                    <div class="kpi-val" id="statReviewed">0</div>
                 </div>
-                <div class="admin-stat-card" style="border-left: 4px solid #3B82F6;">
-                    <div class="admin-stat-label">New / Pending</div>
-                    <div id="statNew" class="admin-stat-val" style="color: #1D4ED8;">0</div>
-                </div>
-                <div class="admin-stat-card" style="border-left: 4px solid #F59E0B;">
-                    <div class="admin-stat-label">Under Review</div>
-                    <div id="statReviewed" class="admin-stat-val" style="color: #B45309;">0</div>
-                </div>
-                <div class="admin-stat-card" style="border-left: 4px solid #10B981;">
-                    <div class="admin-stat-label">Resolved / Addressed</div>
-                    <div id="statResolved" class="admin-stat-val" style="color: #047857;">0</div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Resolved</div>
+                    <div class="kpi-val" id="statResolved">0</div>
                 </div>
             </div>
 
-            <!-- Toolbar (Filter Tabs, Search, Category) -->
-            <div class="admin-toolbar">
-                <div class="admin-tabs" id="statusTabs">
-                    <button type="button" class="admin-tab-btn active" data-status="all">All Feedback</button>
-                    <button type="button" class="admin-tab-btn" data-status="New">New</button>
-                    <button type="button" class="admin-tab-btn" data-status="Reviewed">Reviewed</button>
-                    <button type="button" class="admin-tab-btn" data-status="Resolved">Resolved</button>
+            <div class="adm-card">
+                <div class="adm-toolbar" style="margin-bottom:16px;">
+                    <div class="adm-tabs" id="fbStatusTabs">
+                        <button type="button" class="adm-tab active" data-status="all">All</button>
+                        <button type="button" class="adm-tab" data-status="New">New</button>
+                        <button type="button" class="adm-tab" data-status="Reviewed">Reviewed</button>
+                        <button type="button" class="adm-tab" data-status="Resolved">Resolved</button>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <select id="fbCategoryFilter" class="adm-select" style="width:170px;">
+                            <option value="all">All Categories</option>
+                            <option value="general">General Feedback</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="bug">Bug / Broken Link</option>
+                            <option value="ui">Design &amp; UI/UX</option>
+                            <option value="performance">Speed &amp; Reliability</option>
+                            <option value="compliment">Appreciation</option>
+                        </select>
+                        <input type="search" id="fbSearchInput" class="adm-input" style="width:220px;" placeholder="Search visitor, ID, subject...">
+                    </div>
                 </div>
 
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <select id="filterCategory" class="feedback-select" style="width: auto; padding: 7px 12px; font-size: 13px;">
-                        <option value="all">All Categories</option>
-                        <option value="improvement">💡 Improvement</option>
-                        <option value="bug">🐛 Bug Report</option>
-                        <option value="reel_downloader">📹 Reels / Video</option>
-                        <option value="posts_viewer">🖼️ Posts Viewer</option>
-                        <option value="story_viewer">👁️ Story Viewer</option>
-                        <option value="profile_dp">👤 Profile DP</option>
-                        <option value="other">✨ Other</option>
-                    </select>
-
-                    <input type="text" id="adminSearchInput" class="admin-search-input" placeholder="Search message, user, or ID...">
+                <div class="adm-table-wrap">
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th>ID &amp; Date</th>
+                                <th>Visitor</th>
+                                <th>Category</th>
+                                <th>Rating</th>
+                                <th>Subject &amp; Message</th>
+                                <th>Status</th>
+                                <th style="text-align:right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fbTableBody">
+                            <tr><td colspan="7"><div class="empty-box">Loading feedback entries...</div></td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
+        </main>
+    </div>
 
-            <!-- Feedback Table -->
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 140px;">Date &amp; ID</th>
-                            <th style="width: 180px;">Visitor</th>
-                            <th style="width: 130px;">Category</th>
-                            <th style="width: 100px;">Rating</th>
-                            <th>Feedback Details</th>
-                            <th style="width: 110px;">Status</th>
-                            <th style="width: 160px; text-align: right;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="feedbackTableBody">
-                        <tr>
-                            <td colspan="7" class="empty-admin-state">Loading submissions...</td>
-                        </tr>
-                    </tbody>
-                </table>
+    <div id="fbConfirmBackdrop" class="adm-modal-backdrop">
+        <div class="adm-modal" style="max-width:440px;">
+            <div class="adm-card-hdr" style="margin-bottom:10px;">
+                <span class="adm-card-title">Delete Feedback Entry</span>
+                <button type="button" class="adm-btn adm-btn-sm" id="fbConfirmClose">&times;</button>
+            </div>
+            <p style="font-size:13.5px;color:var(--adm-text-2);margin-bottom:16px;">Are you sure you want to permanently remove this feedback record? This action cannot be undone.</p>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="adm-btn adm-btn-sm" id="fbConfirmCancel">Cancel</button>
+                <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" id="fbConfirmDelete">Delete Entry</button>
             </div>
         </div>
-    </main>
+    </div>
+
+    <div id="fbToast" class="fb-toast" role="status" aria-live="polite"></div>
 
     <script>
-        (function() {
+        (function () {
+            'use strict';
+
             const STORAGE_KEY = 'toolsera_admin_token';
+            const CSRF_KEY = 'toolsera_admin_csrf';
+
             let allFeedbacks = [];
             let currentStatus = 'all';
             let currentCategory = 'all';
             let currentSearch = '';
+            let authMode = 'token';
+            let pendingDeleteId = null;
 
-            const authModal = document.getElementById('authModal');
-            const authForm = document.getElementById('authForm');
-            const tokenInput = document.getElementById('adminTokenInput');
-            const authErrorMsg = document.getElementById('authErrorMsg');
-            const logoutBtn = document.getElementById('logoutBtn');
-            const refreshBtn = document.getElementById('refreshBtn');
-            const tableBody = document.getElementById('feedbackTableBody');
-            const searchInput = document.getElementById('adminSearchInput');
-            const categorySelect = document.getElementById('filterCategory');
-            const statusTabs = document.getElementById('statusTabs');
+            const authOverlay = document.getElementById('fbAuthOverlay');
+            const authForm = document.getElementById('fbAuthForm');
+            const authError = document.getElementById('fbAuthError');
+            const authSubmit = document.getElementById('fbAuthSubmit');
+            const tokenWrap = document.getElementById('fbTokenWrap');
+            const userWrap = document.getElementById('fbUserWrap');
+            const tokenInput = document.getElementById('fbTokenInput');
+            const userInput = document.getElementById('fbUserInput');
+            const passInput = document.getElementById('fbPassInput');
+            const signOutBtn = document.getElementById('fbSignOutBtn');
+            const refreshBtn = document.getElementById('fbRefreshBtn');
+            const statusTabs = document.getElementById('fbStatusTabs');
+            const categorySelect = document.getElementById('fbCategoryFilter');
+            const searchInput = document.getElementById('fbSearchInput');
+            const tableBody = document.getElementById('fbTableBody');
+            const confirmBackdrop = document.getElementById('fbConfirmBackdrop');
+            const toastEl = document.getElementById('fbToast');
+            let toastTimer = null;
 
             function getToken() {
                 return sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY) || '';
             }
-
-            function setToken(tok) {
-                sessionStorage.setItem(STORAGE_KEY, tok);
+            function getCsrf() {
+                return sessionStorage.getItem(CSRF_KEY) || localStorage.getItem(CSRF_KEY) || '';
             }
-
-            function checkAuth() {
-                const tok = getToken();
-                if (!tok) {
-                    authModal.style.display = 'flex';
-                } else {
-                    authModal.style.display = 'none';
-                    fetchFeedbackData();
+            function setAuthSession(token, csrf) {
+                if (token) {
+                    sessionStorage.setItem(STORAGE_KEY, token);
+                }
+                if (csrf) {
+                    sessionStorage.setItem(CSRF_KEY, csrf);
                 }
             }
-
-            authForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const tok = tokenInput.value.trim();
-                if (tok) {
-                    setToken(tok);
-                    authModal.style.display = 'none';
-                    fetchFeedbackData();
-                }
-            });
-
-            logoutBtn.addEventListener('click', () => {
+            function clearAuthSession() {
                 sessionStorage.removeItem(STORAGE_KEY);
+                sessionStorage.removeItem(CSRF_KEY);
                 localStorage.removeItem(STORAGE_KEY);
-                location.reload();
-            });
-
-            refreshBtn.addEventListener('click', fetchFeedbackData);
-
-            async function fetchFeedbackData() {
-                tableBody.innerHTML = `<tr><td colspan="7" class="empty-admin-state">Refreshing feedback entries...</td></tr>`;
-                const tok = getToken();
-                try {
-                    const res = await fetch('/api/admin/feedback', {
-                        headers: {
-                            'Authorization': `Bearer ${tok}`
-                        }
-                    });
-
-                    if (res.status === 401) {
-                        sessionStorage.removeItem(STORAGE_KEY);
-                        authModal.style.display = 'flex';
-                        authErrorMsg.textContent = 'Invalid token. Please check and try again.';
-                        authErrorMsg.style.display = 'block';
-                        return;
-                    }
-
-                    const data = await res.json();
-                    if (data.success) {
-                        allFeedbacks = data.feedbacks || [];
-                        updateStats(data.stats || {});
-                        renderTable();
-                    } else {
-                        tableBody.innerHTML = `<tr><td colspan="7" class="empty-admin-state" style="color: #DC2626;">Error: ${data.message}</td></tr>`;
-                    }
-                } catch (err) {
-                    // Fallback to PHP endpoint if python dev isn't on edge
-                    try {
-                        const fallbackRes = await fetch(`/api/feedback.php?admin=1&token=${encodeURIComponent(tok)}`);
-                        const fallbackData = await fallbackRes.json();
-                        if (fallbackData.success) {
-                            allFeedbacks = fallbackData.feedbacks || [];
-                            updateStats(fallbackData.stats || {});
-                            renderTable();
-                            return;
-                        }
-                    } catch (e2) {}
-                    tableBody.innerHTML = `<tr><td colspan="7" class="empty-admin-state" style="color: #DC2626;">Failed to connect to feedback API: ${err.message}</td></tr>`;
-                }
+                localStorage.removeItem(CSRF_KEY);
             }
 
-            function updateStats(stats) {
-                document.getElementById('statTotal').textContent = stats.total || allFeedbacks.length;
-                document.getElementById('statNew').textContent = stats.new || allFeedbacks.filter(f => f.status === 'New').length;
-                document.getElementById('statReviewed').textContent = stats.reviewed || allFeedbacks.filter(f => f.status === 'Reviewed').length;
-                document.getElementById('statResolved').textContent = stats.resolved || allFeedbacks.filter(f => f.status === 'Resolved').length;
+            function esc(str) {
+                return String(str || '').replace(/[&<>'"]/g, tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag));
+            }
+
+            function showToast(msg, type) {
+                toastEl.textContent = msg;
+                toastEl.className = type === 'error' ? 'fb-toast error' : 'fb-toast';
+                toastEl.style.display = 'block';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+            }
+
+            function showAuthOverlay(msg) {
+                if (msg) {
+                    authError.textContent = msg;
+                    authError.style.display = 'block';
+                } else {
+                    authError.style.display = 'none';
+                }
+                authOverlay.style.display = 'flex';
+            }
+
+            function hideAuthOverlay() {
+                authOverlay.style.display = 'none';
+                authError.style.display = 'none';
+                signOutBtn.style.display = 'inline-flex';
+            }
+
+            async function apiRequest(url, method, payload) {
+                const headers = {};
+                const tok = getToken();
+                const csrf = getCsrf();
+                if (tok) headers['Authorization'] = `Bearer ${tok}`;
+                if (csrf) headers['X-CSRF-Token'] = csrf;
+                if (payload !== undefined) headers['Content-Type'] = 'application/json';
+                const res = await fetch(url, {
+                    method: method || 'GET',
+                    headers,
+                    credentials: 'same-origin',
+                    body: payload !== undefined ? JSON.stringify(payload) : undefined
+                });
+                const data = await res.json().catch(() => ({ success: false, message: `HTTP ${res.status}` }));
+                if (res.status === 401) {
+                    const err = new Error(data.message || 'Unauthorized');
+                    err.status = 401;
+                    throw err;
+                }
+                return data;
+            }
+
+            function updateStats(serverStats) {
+                const compute = (st) => allFeedbacks.filter(f => f.status === st).length;
+                document.getElementById('statTotal').textContent = (serverStats && serverStats.total != null) ? serverStats.total : allFeedbacks.length;
+                document.getElementById('statNew').textContent = (serverStats && serverStats.new != null) ? serverStats.new : compute('New');
+                document.getElementById('statReviewed').textContent = (serverStats && serverStats.reviewed != null) ? serverStats.reviewed : compute('Reviewed');
+                document.getElementById('statResolved').textContent = (serverStats && serverStats.resolved != null) ? serverStats.resolved : compute('Resolved');
             }
 
             function renderTable() {
                 const query = currentSearch.toLowerCase().trim();
                 const filtered = allFeedbacks.filter(fb => {
-                    const matchStatus = (currentStatus === 'all') || (fb.status === currentStatus);
-                    const matchCategory = (currentCategory === 'all') || (fb.category === currentCategory);
-                    const matchSearch = !query || 
+                    const matchStatus = currentStatus === 'all' || fb.status === currentStatus;
+                    const matchCategory = currentCategory === 'all' || fb.category === currentCategory;
+                    const matchSearch = !query ||
                         (fb.message && fb.message.toLowerCase().includes(query)) ||
                         (fb.subject && fb.subject.toLowerCase().includes(query)) ||
                         (fb.name && fb.name.toLowerCase().includes(query)) ||
@@ -344,113 +404,181 @@
                 });
 
                 if (filtered.length === 0) {
-                    tableBody.innerHTML = `<tr><td colspan="7" class="empty-admin-state">No feedback entries match your active filters.</td></tr>`;
+                    tableBody.innerHTML = '<tr><td colspan="7"><div class="empty-box">No feedback entries match your active filters.</div></td></tr>';
                     return;
                 }
 
                 tableBody.innerHTML = filtered.map(fb => {
-                    const statusClass = fb.status === 'Resolved' ? 'badge-status-resolved' : (fb.status === 'Reviewed' ? 'badge-status-reviewed' : 'badge-status-new');
-                    const stars = '★'.repeat(fb.rating || 5) + '☆'.repeat(5 - (fb.rating || 5));
-                    
+                    const statusPill = fb.status === 'Resolved' ? 'pill-green' : (fb.status === 'Reviewed' ? 'pill-amber' : 'pill-indigo');
+                    const rating = Math.max(1, Math.min(5, Number(fb.rating) || 5));
+                    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
                     return `
-                        <tr data-id="${fb.id}">
+                        <tr data-id="${esc(fb.id)}">
                             <td>
-                                <strong style="font-size: 12px; color: #0F172A;">${escapeHtml(fb.id || 'N/A')}</strong>
-                                <div class="user-meta-sub">${escapeHtml(fb.date || '')}</div>
-                            </td>
-                            <td>
-                                <strong style="color: #0F172A;">${escapeHtml(fb.name || 'Anonymous')}</strong>
-                                <div class="user-meta-sub">${escapeHtml(fb.email || 'No email')}</div>
+                                <strong style="font-size:12px;font-family:var(--adm-mono);">${esc(fb.id || 'N/A')}</strong>
+                                <div class="fb-meta-sub">${esc(fb.date || '')}</div>
                             </td>
                             <td>
-                                <span class="cat-tag">${escapeHtml(fb.category || 'general')}</span>
+                                <strong>${esc(fb.name || 'Anonymous')}</strong>
+                                <div class="fb-meta-sub">${esc(fb.email || 'No email')}</div>
                             </td>
-                            <td>
-                                <span class="rating-stars" title="${fb.rating || 5}/5 Stars">${stars}</span>
+                            <td><span class="pill pill-slate">${esc(fb.category || 'general')}</span></td>
+                            <td><span class="fb-rating-stars" title="${rating}/5 Stars">${stars}</span></td>
+                            <td class="fb-msg-cell">
+                                <div class="fb-subject">${esc(fb.subject || 'Feedback')}</div>
+                                <div style="color:var(--adm-text-2);">${esc(fb.message || '')}</div>
                             </td>
-                            <td class="msg-cell">
-                                <div class="subject-bold">${escapeHtml(fb.subject || 'Feedback')}</div>
-                                <div>${escapeHtml(fb.message || '')}</div>
-                            </td>
-                            <td>
-                                <span class="${statusClass}">${escapeHtml(fb.status || 'New')}</span>
-                            </td>
-                            <td style="text-align: right;">
-                                <div style="display: flex; gap: 6px; justify-content: flex-end;">
-                                    ${fb.status !== 'Reviewed' ? `<button type="button" class="admin-action-btn" onclick="updateStatus('${fb.id}', 'Reviewed')">Review</button>` : ''}
-                                    ${fb.status !== 'Resolved' ? `<button type="button" class="admin-action-btn" onclick="updateStatus('${fb.id}', 'Resolved')">Resolve</button>` : ''}
-                                    <button type="button" class="admin-action-btn btn-delete" onclick="deleteEntry('${fb.id}')" title="Delete">🗑️</button>
+                            <td><span class="pill ${statusPill}">${esc(fb.status || 'New')}</span></td>
+                            <td style="text-align:right;white-space:nowrap;">
+                                <div style="display:inline-flex;gap:6px;align-items:center;">
+                                    ${fb.status !== 'Reviewed' ? `<button type="button" class="adm-btn adm-btn-sm fb-act-status" data-id="${esc(fb.id)}" data-status="Reviewed">Review</button>` : ''}
+                                    ${fb.status !== 'Resolved' ? `<button type="button" class="adm-btn adm-btn-sm fb-act-status" data-id="${esc(fb.id)}" data-status="Resolved">Resolve</button>` : ''}
+                                    <button type="button" class="adm-btn adm-btn-sm adm-btn-danger fb-act-del" data-id="${esc(fb.id)}" aria-label="Delete feedback">Delete</button>
                                 </div>
                             </td>
                         </tr>
                     `;
                 }).join('');
+
+                tableBody.querySelectorAll('.fb-act-status').forEach(btn => {
+                    btn.onclick = () => updateStatus(btn.dataset.id, btn.dataset.status);
+                });
+                tableBody.querySelectorAll('.fb-act-del').forEach(btn => {
+                    btn.onclick = () => openDeleteConfirm(btn.dataset.id);
+                });
             }
 
-            function escapeHtml(str) {
-                return String(str || '').replace(/[&<>'"]/g, 
-                    tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
-                );
+            async function loadFeedbacks() {
+                try {
+                    const data = await apiRequest('/api/admin/feedback', 'GET');
+                    if (data.success) {
+                        hideAuthOverlay();
+                        allFeedbacks = data.feedbacks || [];
+                        updateStats(data.stats || null);
+                        renderTable();
+                    } else {
+                        tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-box" style="color:var(--adm-red);">${esc(data.message || 'Unable to load feedbacks.')}</div></td></tr>`;
+                    }
+                } catch (err) {
+                    if (err && err.status === 401) {
+                        clearAuthSession();
+                        showAuthOverlay('Session expired or authentication required. Please sign in.');
+                    } else {
+                        tableBody.innerHTML = `<tr><td colspan="7"><div class="empty-box" style="color:var(--adm-red);">Failed to connect to feedback API: ${esc(err.message)}</div></td></tr>`;
+                    }
+                }
             }
 
-            // Expose actions to global scope for button onclick
-            window.updateStatus = async function(id, newStatus) {
-                const tok = getToken();
+            async function updateStatus(id, newStatus) {
                 try {
-                    const res = await fetch('/api/admin/feedback', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${tok}`
-                        },
-                        body: JSON.stringify({ action: 'update_status', id, status: newStatus })
-                    });
-                    const d = await res.json();
-                    if (d.success) {
-                        const target = allFeedbacks.find(f => f.id === id);
-                        if (target) target.status = newStatus;
+                    const data = await apiRequest('/api/admin/feedback', 'POST', { action: 'update_status', id, status: newStatus });
+                    if (data.success) {
+                        const item = allFeedbacks.find(f => f.id === id);
+                        if (item) item.status = newStatus;
+                        updateStats(null);
                         renderTable();
-                        updateStats({});
+                        showToast(`Marked as ${newStatus}.`);
                     } else {
-                        alert(d.message || 'Failed to update status');
+                        showToast(data.message || 'Unable to update status', 'error');
                     }
                 } catch (err) {
-                    alert('Network error: ' + err.message);
-                }
-            };
-
-            window.deleteEntry = async function(id) {
-                if (!confirm('Are you sure you want to permanently delete this feedback entry?')) return;
-                const tok = getToken();
-                try {
-                    const res = await fetch('/api/admin/feedback', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${tok}`
-                        },
-                        body: JSON.stringify({ action: 'delete', id })
-                    });
-                    const d = await res.json();
-                    if (d.success) {
-                        allFeedbacks = allFeedbacks.filter(f => f.id !== id);
-                        renderTable();
-                        updateStats({});
+                    if (err.status === 401) {
+                        showAuthOverlay('Session expired. Please sign in again.');
                     } else {
-                        alert(d.message || 'Failed to delete');
+                        showToast(err.message || 'Network error', 'error');
+                    }
+                }
+            }
+
+            function openDeleteConfirm(id) {
+                pendingDeleteId = id;
+                confirmBackdrop.classList.add('open');
+            }
+            function closeDeleteConfirm() {
+                pendingDeleteId = null;
+                confirmBackdrop.classList.remove('open');
+            }
+
+            async function confirmDeleteEntry() {
+                if (!pendingDeleteId) return;
+                const targetId = pendingDeleteId;
+                closeDeleteConfirm();
+                try {
+                    const data = await apiRequest('/api/admin/feedback', 'POST', { action: 'delete', id: targetId });
+                    if (data.success) {
+                        allFeedbacks = allFeedbacks.filter(f => f.id !== targetId);
+                        updateStats(null);
+                        renderTable();
+                        showToast('Feedback deleted.');
+                    } else {
+                        showToast(data.message || 'Delete failed', 'error');
                     }
                 } catch (err) {
-                    alert('Network error: ' + err.message);
+                    if (err.status === 401) {
+                        showAuthOverlay('Session expired. Please sign in again.');
+                    } else {
+                        showToast(err.message || 'Network error', 'error');
+                    }
                 }
-            };
+            }
 
-            // Event Listeners
+            document.querySelectorAll('.fb-auth-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.fb-auth-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    authMode = tab.dataset.mode;
+                    tokenWrap.style.display = authMode === 'token' ? 'block' : 'none';
+                    userWrap.style.display = authMode === 'password' ? 'block' : 'none';
+                    authError.style.display = 'none';
+                });
+            });
+
+            authForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                authError.style.display = 'none';
+                authSubmit.disabled = true;
+                const payload = authMode === 'token'
+                    ? { token: tokenInput.value.trim() }
+                    : { username: userInput.value.trim(), password: passInput.value };
+
+                try {
+                    const res = await fetch('/api/admin/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json().catch(() => ({ success: false, message: 'Login failed' }));
+                    if (res.ok && data.success) {
+                        setAuthSession(data.token, data.csrf_token);
+                        await loadFeedbacks();
+                    } else {
+                        showAuthOverlay(data.message || 'Invalid credentials or token.');
+                    }
+                } catch (err) {
+                    showAuthOverlay('Network error while authenticating.');
+                } finally {
+                    authSubmit.disabled = false;
+                }
+            });
+
+            signOutBtn.addEventListener('click', async () => {
+                try {
+                    await apiRequest('/api/admin/auth/logout', 'POST', {});
+                } catch (_) {}
+                clearAuthSession();
+                signOutBtn.style.display = 'none';
+                showAuthOverlay('');
+            });
+
+            refreshBtn.addEventListener('click', () => loadFeedbacks());
+
             statusTabs.addEventListener('click', (e) => {
-                const btn = e.target.closest('.admin-tab-btn');
+                const btn = e.target.closest('.adm-tab');
                 if (!btn) return;
-                statusTabs.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+                statusTabs.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                currentStatus = btn.getAttribute('data-status');
+                currentStatus = btn.dataset.status || 'all';
                 renderTable();
             });
 
@@ -464,8 +592,11 @@
                 renderTable();
             });
 
-            // Init
-            checkAuth();
+            document.getElementById('fbConfirmClose').addEventListener('click', closeDeleteConfirm);
+            document.getElementById('fbConfirmCancel').addEventListener('click', closeDeleteConfirm);
+            document.getElementById('fbConfirmDelete').addEventListener('click', confirmDeleteEntry);
+
+            loadFeedbacks();
         })();
     </script>
 </body>

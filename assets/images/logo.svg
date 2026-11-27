@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="36" viewBox="0 0 224 48" fill="none" role="img" aria-label="InstaVista">
+  <defs>
+    <linearGradient id="ivGrad" x1="5" y1="7" x2="43" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E2ED8"/>
+      <stop offset="52%" stop-color="#D62976"/>
+      <stop offset="100%" stop-color="#F58529"/>
+    </linearGradient>
+    <linearGradient id="ivSwooshGrad" x1="3" y1="30" x2="45" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E2ED8"/>
+      <stop offset="55%" stop-color="#E1306C"/>
+      <stop offset="100%" stop-color="#F78B28"/>
+    </linearGradient>
+    <linearGradient id="ivWordGrad" x1="112" y1="12" x2="196" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62976"/>
+      <stop offset="55%" stop-color="#EB5940"/>
+      <stop offset="100%" stop-color="#F58529"/>
+    </linearGradient>
+    <mask id="ivEyeCut">
+      <rect x="0" y="0" width="54" height="48" fill="#FFFFFF"/>
+      <path d="M29.2 11.4 C32.6 5.6 40 5.6 43.4 11.4 C40 17.2 32.6 17.2 29.2 11.4 Z" fill="#000000"/>
+    </mask>
+    <mask id="ivRibbonGap">
+      <rect x="0" y="0" width="54" height="48" fill="#FFFFFF"/>
+      <path d="M29.2 11.4 C32.6 5.6 40 5.6 43.4 11.4 C40 17.2 32.6 17.2 29.2 11.4 Z" fill="#000000"/>
+      <path d="M1.5 25.5 C3.4 38.4 15.8 44.2 28.4 40.3 C37.2 37.5 42.4 30.8 44.4 20.6" stroke="#000000" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+    </mask>
+  </defs>
+
+  <!-- Outer Camera Squircle + Inner Download Chamber -->
+  <g mask="url(#ivRibbonGap)">
+    <rect x="7.5" y="7.5" width="30.5" height="30.5" rx="8.8" stroke="url(#ivGrad)" stroke-width="3.5"/>
+  </g>
+  <g mask="url(#ivEyeCut)">
+    <rect x="14.2" y="14.2" width="17" height="17" rx="4.8" fill="url(#ivGrad)"/>
+    <path d="M22.7 17.6 V23.6 M19.9 21.1 L22.7 24.0 L25.5 21.1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18.4 25.2 V26.8 C18.4 27.3 18.8 27.7 19.4 27.7 H26.0 C26.6 27.7 27.0 27.3 27.0 26.8 V25.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Signature Wrap-Around Swoosh Ribbon -->
+  <path d="M2.4 26.2 C4.2 38.2 16.0 43.8 28.2 40.0 C36.6 37.3 41.8 30.6 43.6 21.0 C41.6 28.4 36.2 33.8 27.6 36.6 C16.6 40.1 6.6 35.6 2.4 26.2 Z" fill="url(#ivSwooshGrad)"/>
+
+  <!-- View Eye Badge + Subtle Eyelash Ticks -->
+  <path d="M34.2 6.8 L33.6 5.0 M39.0 6.8 L39.8 5.1" stroke="#9D256C" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M30.4 11.4 C33.3 7.1 39.1 7.1 42.0 11.4 C39.1 15.7 33.3 15.7 30.4 11.4 Z" fill="#FFFFFF" stroke="#9D256C" stroke-width="1.75" stroke-linejoin="round"/>
+  <circle cx="36.2" cy="11.4" r="2.15" fill="#D62976"/>
+  <circle cx="36.9" cy="10.7" r="0.65" fill="#FFFFFF"/>
+
+  <!-- Typographic Lockup: Charcoal 'Insta' + Gradient 'Vista' (dotless i under Play mark) -->
+  <text x="53" y="32" fill="#16141C" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="-0.85">Insta<tspan fill="url(#ivWordGrad)">V&#x0131;sta</tspan></text>
+
+  <!-- Play Triangle centered cleanly above dotless 'i' in Vista -->
+  <polygon points="133.4,7.6 140.4,11.1 133.4,14.6" fill="#E1306C" stroke="#E1306C" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Tapered Underline Swoosh beneath 'Vista' -->
+  <path d="M111 39.0 C134 34.8 160 35.0 183 39.0 C160 36.8 134 36.7 111 39.0 Z" fill="url(#ivWordGrad)"/>
+</svg>

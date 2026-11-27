@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://toolsera.com/</loc>
+    <image:image><image:loc>https://toolsera.com/assets/images/favicon.svg</image:loc><image:title>favicon.svg</image:title><image:caption>Toolsera Favicon</image:caption></image:image>
+    <image:image><image:loc>https://toolsera.com/assets/images/logo.png</image:loc><image:title>logo.png</image:title><image:caption>Toolsera Logo</image:caption></image:image>
+    <image:image><image:loc>https://toolsera.com/assets/images/toolsera-logo.jpg</image:loc><image:title>toolsera-logo.jpg</image:title><image:caption>Toolsera Logo</image:caption></image:image>
+    <image:image><image:loc>https://toolsera.com/assets/images/logo.svg</image:loc><image:title>InstaVista SVG Wordmark</image:title><image:caption>InstaVista Logo</image:caption></image:image>
+    <image:image><image:loc>https://toolsera.com/assets/images/instavista-og.png</image:loc><image:title>InstaVista Social Share Banner</image:title><image:caption>InstaVista Brand Banner</image:caption></image:image>
+  </url>
+</urlset>
