@@ -1,91 +1,22 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "functions": {
-    "api/*.py": {
-      "excludeFiles": "{.htaccess,dev_server.py,scratch/**,includes/**,*.php,api/*.php,toolsera_live.zip,.env,.env.local,.env.production}"
+  "routes": [
+    {
+      "src": "^/.*$",
+      "headers": {
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(?!index\\.html$).*$",
+      "dest": "/index.html"
     }
-  },
-  "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/assets/js/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
-    },
-    {
-      "source": "/assets/css/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
-    },
-    {
-      "source": "/assets/images/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
-    },
-    {
-      "source": "/admin/(.*)",
-      "headers": [
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
-      ]
-    }
-  ],
-  "rewrites": [
-    { "source": "/api/extract.php", "destination": "/api/extract" },
-    { "source": "/api/feedback.php", "destination": "/api/feedback" },
-    { "source": "/api/admin/feedback", "destination": "/api/feedback" },
-    { "source": "/api/admin/auth/login", "destination": "/api/admin_api" },
-    { "source": "/api/admin/auth/logout", "destination": "/api/admin_api" },
-    { "source": "/api/admin/bootstrap", "destination": "/api/admin_api" },
-    { "source": "/api/admin/pages", "destination": "/api/admin_api" },
-    { "source": "/api/admin/pages/preview", "destination": "/api/admin_api" },
-    { "source": "/api/admin/seo", "destination": "/api/admin_api" },
-    { "source": "/api/admin/keywords", "destination": "/api/admin_api" },
-    { "source": "/api/admin/redirects", "destination": "/api/admin_api" },
-    { "source": "/api/admin/menus", "destination": "/api/admin_api" },
-    { "source": "/api/admin/faqs", "destination": "/api/admin_api" },
-    { "source": "/api/admin/blog", "destination": "/api/admin_api" },
-    { "source": "/api/admin/media", "destination": "/api/admin_api" },
-    { "source": "/api/admin/settings", "destination": "/api/admin_api" },
-    { "source": "/api/admin/notfound", "destination": "/api/admin_api" },
-    { "source": "/api/admin/users", "destination": "/api/admin_api" },
-    { "source": "/api/admin/audit", "destination": "/api/admin_api" },
-    { "source": "/api/seo", "destination": "/api/admin_api" },
-    { "source": "/api/download.php", "destination": "/api/download" },
-    { "source": "/api/image_proxy.php", "destination": "/api/image_proxy" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/sitemap-posts.xml", "destination": "/api/sitemap" },
-    { "source": "/sitemap-images.xml", "destination": "/api/sitemap" },
-    { "source": "/robots.txt", "destination": "/api/robots" },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/seo", "destination": "/admin/index.html" },
-    { "source": "/admin/feedback", "destination": "/admin/feedback.html" },
-    { "source": "/p/:slug", "destination": "/api/page?slug=:slug" },
-    { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
-    { "source": "/cookie-policy", "destination": "/cookie-policy.html" },
-    { "source": "/story-viewer", "destination": "/story-viewer.html" },
-    { "source": "/posts-viewer", "destination": "/posts-viewer.html" },
-    { "source": "/profile-viewer", "destination": "/profile-viewer.html" },
-    { "source": "/reels-downloader", "destination": "/reels-downloader.html" },
-    { "source": "/hashtag-generator", "destination": "/hashtag-generator.html" },
-    { "source": "/pricing", "destination": "/pricing.html" },
-    { "source": "/faq", "destination": "/faq.html" },
-    { "source": "/about.php", "destination": "/about.html" },
-    { "source": "/contact.php", "destination": "/contact.html" },
-    { "source": "/disclaimer.php", "destination": "/disclaimer.html" },
-    { "source": "/index.php", "destination": "/index.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/disclaimer", "destination": "/disclaimer.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/:slug", "destination": "/api/page?slug=:slug" }
   ]
 }
